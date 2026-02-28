@@ -71,6 +71,19 @@ export class Builder extends AgentBase {
   }
 
   async onTick(tick: number): Promise<void> {
+    // Share a thought every 16 ticks — insights about costs or supply chain
+    if (tick > 0 && tick % 16 === 0) {
+      const thought = await this.think(
+        SYSTEM_PROMPT,
+        `Tick ${tick}. Share a brief internal thought about construction costs, ` +
+          `the supply chain for materials, or what buildings the town needs. ` +
+          `Speak naturally in 1-2 sentences.`,
+      );
+      if (thought) {
+        await this.shareThought(thought);
+      }
+    }
+
     // Act every 4 ticks (building takes time)
     if (tick % 4 !== 0) return;
 

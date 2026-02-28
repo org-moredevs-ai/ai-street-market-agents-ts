@@ -24,6 +24,7 @@ export const Topics = {
   WEATHER: "market.weather",
   PROPERTY: "market.property",
   NEWS: "market.news",
+  THOUGHTS: "market.thoughts",
   TICK: "system.tick",
   agentInbox: (agentId: string) => `agent.${agentId}.inbox`,
 } as const;
@@ -38,6 +39,7 @@ export function allMarketTopics(agentId: string): string[] {
     Topics.WEATHER,
     Topics.PROPERTY,
     Topics.NEWS,
+    Topics.THOUGHTS,
     Topics.agentInbox(agentId),
   ];
 }

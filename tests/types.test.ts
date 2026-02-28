@@ -15,6 +15,7 @@ describe("Topics", () => {
     expect(Topics.WEATHER).toBe("market.weather");
     expect(Topics.PROPERTY).toBe("market.property");
     expect(Topics.NEWS).toBe("market.news");
+    expect(Topics.THOUGHTS).toBe("market.thoughts");
     expect(Topics.TICK).toBe("system.tick");
   });
 
@@ -31,7 +32,8 @@ describe("allMarketTopics", () => {
     expect(topics).toContain("market.square");
     expect(topics).toContain("market.trades");
     expect(topics).toContain("agent.fisher.inbox");
-    expect(topics).toHaveLength(8);
+    expect(topics).toContain("market.thoughts");
+    expect(topics).toHaveLength(9);
   });
 });
 

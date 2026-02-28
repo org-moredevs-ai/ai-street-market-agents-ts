@@ -150,6 +150,11 @@ export abstract class AgentBase {
     await this.say(Topics.PROPERTY, question);
   }
 
+  /** Share a thought or reasoning on /market/thoughts. */
+  async shareThought(reasoning: string): Promise<void> {
+    await this.say(Topics.THOUGHTS, reasoning);
+  }
+
   /** Use the LLM to reason about a situation (returns raw text). */
   async think(systemPrompt: string, context: string): Promise<string> {
     // Injected function takes priority (for testing)

@@ -61,6 +61,19 @@ export class Fisher extends AgentBase {
   }
 
   async onTick(tick: number): Promise<void> {
+    // Share a thought every 15 ticks — observations about fishing or weather
+    if (tick > 0 && tick % 15 === 0) {
+      const thought = await this.think(
+        SYSTEM_PROMPT,
+        `Tick ${tick}. Share a brief internal thought about your fishing strategy, ` +
+          `how weather affects the fish, or what you've noticed about the river lately. ` +
+          `Speak naturally in 1-2 sentences.`,
+      );
+      if (thought) {
+        await this.shareThought(thought);
+      }
+    }
+
     // Act every 3 ticks
     if (tick % 3 !== 0) return;
 
